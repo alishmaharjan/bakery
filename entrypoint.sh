@@ -37,9 +37,8 @@ python /app/manage.py collectstatic --noinput --clear
 
 echo "==> Starting Gunicorn..."
 exec gunicorn cafe_system.wsgi:application \
-    --bind 0.0.0.0:8000 \
+    --bind "0.0.0.0:${PORT:-8000}" \
     --workers 2 \
-    --reload \
     --timeout 120 \
     --access-logfile - \
     --error-logfile -
